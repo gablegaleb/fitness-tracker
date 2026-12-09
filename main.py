@@ -5,7 +5,6 @@ from datetime import date
 treninzi = [
 
 ]
-print(len(treninzi))
 
 
 
@@ -39,7 +38,8 @@ while True:
                 if stavka == "naziv_tr":
                     print(f"[{rbroj}] {podatak.capitalize()}")
                 elif stavka == "datum_tr":
-                    print(f"Datum: {podatak}\n\n -------------------\n")
+                    print(f"Datum: {ftime}\n\n -------------------\n")
+        ftime = podatak.strftime("%d.%m.%Y")
 
         print(f"""============================
 Ukupno treninga: [{len(treninzi)}]
