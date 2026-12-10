@@ -32,17 +32,16 @@ while True:
             print("Trenuntno nema spremljenih treninga!")
             continue
         
-        print("=====Spremljeni treninzi=====")
-        for rbroj, trening in enumerate(treninzi, start=1):
-            for stavka, podatak in trening.items():
-                if stavka == "naziv_tr":
-                    print(f"[{rbroj}] {podatak.capitalize()}")
-                elif stavka == "datum_tr":
-                    print(f"Datum: {podatak}\n\n -------------------\n")
-       # ftime = podatak.strftime("%d.%m.%Y")
-
-        print(f"""============================
-Ukupno treninga: [{len(treninzi)}]
+        print("=====Spremljeni treninzi=====\n")
+        for redni_broj, trening in enumerate(treninzi, start=1):
+            for key, value in trening.items():
+                if key == "naziv_tr":
+                    print(f"[{redni_broj}] {value}")
+                elif key == "datum_tr":
+                    key = "datum"
+                    print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
+        print(f"""==============================
+    Ukupno treninga: [{len(treninzi)}]
         """)
 
     elif opcija == "3":
@@ -51,5 +50,3 @@ Ukupno treninga: [{len(treninzi)}]
 
     else:
         print("Neispravan odabir!")
-
-    
