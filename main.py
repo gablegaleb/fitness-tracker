@@ -14,7 +14,7 @@ while True:
         "datum_tr": ""
     }
     print("--Fitnes tracker--")
-    print("\n1. Dodaj trening \n2. Prikaži treninge \n3. Izlaz \n")
+    print("\n1. Dodaj trening \n2. Prikaži treninge \n3. Izbriši trening \n4. Izlaz \n")
     opcija = input("Odaberi opciju: ")
     
 
@@ -38,13 +38,19 @@ while True:
                 if key == "naziv_tr":
                     print(f"[{redni_broj}] {value}")
                 elif key == "datum_tr":
-                    key = "datum"
                     print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
         print(f"""==============================
     Ukupno treninga: [{len(treninzi)}]
         """)
 
     elif opcija == "3":
+        print("Odaberi trening koji želite obrisati:")
+        brisanje = int(input()) - 1
+        print(f"Trening {treninzi[brisanje]['naziv_tr']} obrisan")
+        treninzi.pop(brisanje)
+
+
+    elif opcija == "4":
         print("Izašli ste iz aplikacije!")
         break
 
