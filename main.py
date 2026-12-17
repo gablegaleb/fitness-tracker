@@ -1,9 +1,17 @@
 from datetime import date
 
+def sortdatum(datum):
+    return datum["datum_tr"]
+
+def sortnaziv(trening):
+    return trening["naziv_tr"]
 
 
 treninzi = [
-
+{"naziv_tr": "Prsa", "datum_tr": date(2026, 5, 24)},
+{"naziv_tr": "Leđa", "datum_tr": date(2026, 12, 10)},
+{"naziv_tr": "Noge", "datum_tr": date(2026, 10, 12)},
+{"naziv_tr": "Biceps", "datum_tr": date.today()}
 ]
 
 
@@ -23,15 +31,35 @@ while True:
         print("Odabrano: Dodaj trening")
         naziv_unos = input("Unesi naziv treninga: ")
         datum = date.today()
-        trening["naziv_tr"] = naziv_unos
-        trening["datum_tr"] = datum
-        treninzi.append(trening)
+        if len(naziv_unos) < 1:
+            print("Polje ne može biti prazno!")
+
+        else:
+            trening["naziv_tr"] = naziv_unos
+            trening["datum_tr"] = datum
+            treninzi.append(trening)
 
     elif opcija == "2":
         if len(treninzi) == 0:
             print("Trenuntno nema spremljenih treninga!")
             continue
-        
+        # while True:
+        #     sortirano = input("Kako želite sortirati listu(normalno(norm)/prema datumu(datum)/prema nazivu(naziv))").lower()
+        #     if any(rijec in sortirano for rijec in ["norm", "normalno"]):
+        #         sort_odabir = ""
+        #         break
+        #     elif any(rijec in sortirano for rijec in ["datum", "vrijeme"]):
+        #         sort_odabir = sortdatum
+        #         break
+
+        #     elif any(rijec in sortirano for rijec in ["naziv", "ime"]):
+        #         sort_odabir = sortnaziv
+        #         break
+        #     else:
+        #         print("Niste odabrali ispravan filter!")
+            
+
+        treninzi.sort(key=None)
         print("=====Spremljeni treninzi=====\n")
         for redni_broj, trening in enumerate(treninzi, start=1):
             for key, value in trening.items():
@@ -42,6 +70,9 @@ while True:
         print(f"""==============================
     Ukupno treninga: [{len(treninzi)}]
         """)
+
+
+
 
     elif opcija == "3":
         print("Odaberi trening koji želite obrisati:")

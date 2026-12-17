@@ -1,36 +1,29 @@
 from datetime import date
-import podatci
-
-
-# treninzi = [
-# {"naziv_tr": "Prsa", "datum_tr": date.today()},
-# {"naziv_tr": "Leđa", "datum_tr": date.today()},
-# {"naziv_tr": "Noge", "datum_tr": date.today()}
-# ]
-
-
-rbroj, key_naziv, value_naziv, key_datum, value_datum, treninzi = podatci.pod()
-for i in treninzi:
-    print(f"rbroj {rbroj}")
 
 
 
+treninzi = [
+{"naziv_tr": "Prsa", "datum_tr": date(2026, 5, 24)},
+{"naziv_tr": "Leđa", "datum_tr": date(2026, 7, 10)},
+{"naziv_tr": "Noge", "datum_tr": date(2026, 10, 12)},
+{"naziv_tr": "Seratus", "datum_tr": date(2026, 1, 21)},
+{"naziv_tr": "Biceps", "datum_tr": date.today()}
+]
 
+
+if len(treninzi) == 0:
+    print("Trenuntno nema spremljenih treninga!")
+    #continue
         
-#         elif opcija == "2":
-#             if len(treninzi) == 0:
-#                 print("Trenuntno nema spremljenih treninga!")
-#                 continue
+print("=====Spremljeni treninzi=====\n")
+treninzi.sort(key=lambda datum: datum["datum_tr"])
+for redni_broj, trening in enumerate(treninzi, start=1):
+    for key, value in trening.items():
+        if key == "naziv_tr":
+            print(f"[{redni_broj}] {value}")
+        elif key == "datum_tr":
+            print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
+print(f"""==============================
+Ukupno treninga: [{len(treninzi)}]
+        """)
 
-#             print("=====Spremljeni treninzi=====")
-#             for rbroj, trening in enumerate(treninzi, start=1):
-#                 for stavka, podatak in trening.items():
-#                     if stavka == "naziv_tr":
-#                         print(f"[{rbroj}] {podatak.capitalize()}")
-#                     elif stavka == "datum_tr":
-#                         print(f"Datum: {ftime}\n\n -------------------\n")
-#             ftime = podatak.strftime("%d.%m.%Y")
-
-#             print(f"""============================
-# Ukupno treninga: [{len(treninzi)}]
-#         """)
