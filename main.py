@@ -43,23 +43,27 @@ while True:
         if len(treninzi) == 0:
             print("Trenuntno nema spremljenih treninga!")
             continue
-        # while True:
-        #     sortirano = input("Kako želite sortirati listu(normalno(norm)/prema datumu(datum)/prema nazivu(naziv))").lower()
-        #     if any(rijec in sortirano for rijec in ["norm", "normalno"]):
-        #         sort_odabir = ""
-        #         break
-        #     elif any(rijec in sortirano for rijec in ["datum", "vrijeme"]):
-        #         sort_odabir = sortdatum
-        #         break
+        while True:
+            sortirano = input("Kako želite sortirati listu(normalno(norm)/prema datumu(datum)/prema nazivu(naziv))").lower()
 
-        #     elif any(rijec in sortirano for rijec in ["naziv", "ime"]):
-        #         sort_odabir = sortnaziv
-        #         break
-        #     else:
-        #         print("Niste odabrali ispravan filter!")
+            if any(rijec in sortirano for rijec in ["norm", "normalno"]):
+                print("Sort: prazno")
+                break
+
+            elif any(rijec in sortirano for rijec in ["datum", "vrijeme"]):
+                treninzi.sort(key=lambda datum: datum["datum_tr"])
+                print("Sort: datum")
+                break
+
+            elif any(rijec in sortirano for rijec in ["naziv", "ime"]):
+                print("Sort: naziv")
+                treninzi.sort(key=lambda naziv: naziv["naziv_tr"])
+                break
+
+            else:
+                print("Niste odabrali ispravan filter!")
             
 
-        treninzi.sort(key=None)
         print("=====Spremljeni treninzi=====\n")
         for redni_broj, trening in enumerate(treninzi, start=1):
             for key, value in trening.items():
