@@ -10,20 +10,33 @@ treninzi = [
 {"naziv_tr": "Biceps", "datum_tr": date.today()}
 ]
 
+text_trening = [print("=====Spremljeni treninzi=====\n")
+        for redni_broj, trening in enumerate(treninzi, start=1):
+            for key, value in trening.items():
+                if key == "naziv_tr":
+                    print(f"[{redni_broj}] {value}")
+                elif key == "datum_tr":
+                    print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
+        print(f"""==============================
+    Ukupno treninga: [{len(treninzi)}]
+        """)]
 
-if len(treninzi) == 0:
-    print("Trenuntno nema spremljenih treninga!")
-    #continue
+print(text_trening)
+
+# if len(treninzi) == 0:
+#     print("Trenuntno nema spremljenih treninga!")
+#     #continue
         
-print("=====Spremljeni treninzi=====\n")
-treninzi.sort(key=lambda datum: datum["datum_tr"])
-for redni_broj, trening in enumerate(treninzi, start=1):
-    for key, value in trening.items():
-        if key == "naziv_tr":
-            print(f"[{redni_broj}] {value}")
-        elif key == "datum_tr":
-            print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
-print(f"""==============================
-Ukupno treninga: [{len(treninzi)}]
-        """)
+# print("=====Spremljeni treninzi=====\n")
+# treninzi.sort(key=lambda datum: datum["datum_tr"])
+# for redni_broj, trening in enumerate(treninzi, start=1):
+#     for key, value in trening.items():
+#         if key == "naziv_tr":
+#             print(f"[{redni_broj}] {value}")
+#         elif key == "datum_tr":
+#             print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
+# print(f"""==============================
+# Ukupno treninga: [{len(treninzi)}]
+#         """)
+
 

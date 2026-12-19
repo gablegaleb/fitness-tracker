@@ -40,28 +40,48 @@ while True:
             treninzi.append(trening)
 
     elif opcija == "2":
+        
+
+        
         if len(treninzi) == 0:
             print("Trenuntno nema spremljenih treninga!")
             continue
+
         while True:
-            sortirano = input("Kako želite sortirati listu(normalno(norm)/prema datumu(datum)/prema nazivu(naziv))").lower()
-
-            if any(rijec in sortirano for rijec in ["norm", "normalno"]):
-                print("Sort: prazno")
+            print("\n1. Prikaži treninge \n2. Pretraži treninge \n3. Sortiraj treninge \n4. Nazad \n")
+            opcija = input("Odaberi opciju: ")
+            if opcija == "1":
                 break
 
-            elif any(rijec in sortirano for rijec in ["datum", "vrijeme"]):
-                treninzi.sort(key=lambda datum: datum["datum_tr"])
-                print("Sort: datum")
+            elif opcija == "2":
                 break
 
-            elif any(rijec in sortirano for rijec in ["naziv", "ime"]):
-                print("Sort: naziv")
-                treninzi.sort(key=lambda naziv: naziv["naziv_tr"])
+            elif opcija == "3":
+
+                while True:
+                    sortirano = input("Kako želite sortirati listu(normalno(norm)/prema datumu(datum)/prema nazivu(naziv))").lower()
+                
+                    if any(rijec in sortirano for rijec in ["norm", "normalno"]):
+                        print("Sort: prazno")
+                        break
+                
+                    elif any(rijec in sortirano for rijec in ["datum", "vrijeme"]):
+                        treninzi.sort(key=lambda datum: datum["datum_tr"])
+                        print("Sort: datum")
+                        break
+                
+                    elif any(rijec in sortirano for rijec in ["naziv", "ime"]):
+                        print("Sort: naziv")
+                        treninzi.sort(key=lambda naziv: naziv["naziv_tr"])
+                        break
+                
+                    else:
+                        print("Niste odabrali ispravan filter!")
                 break
 
-            else:
-                print("Niste odabrali ispravan filter!")
+            elif opcija == "4":
+                continue
+
             
 
         print("=====Spremljeni treninzi=====\n")
