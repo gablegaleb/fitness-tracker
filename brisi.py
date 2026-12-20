@@ -10,18 +10,27 @@ treninzi = [
 {"naziv_tr": "Biceps", "datum_tr": date.today()}
 ]
 
-text_trening = [print("=====Spremljeni treninzi=====\n")
-        for redni_broj, trening in enumerate(treninzi, start=1):
-            for key, value in trening.items():
-                if key == "naziv_tr":
-                    print(f"[{redni_broj}] {value}")
-                elif key == "datum_tr":
-                    print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
-        print(f"""==============================
-    Ukupno treninga: [{len(treninzi)}]
-        """)]
+#unos = input("Pretraži naziv treninga: ")
+for trening in treninzi:
+    for i in trening["naziv_tr"]:
+        print(trening)
+    #if any(naziv in unos for naziv in trening["naziv_tr"]):
+        #print(trening)
 
-print(text_trening)
+
+
+# text_trening = [print("=====Spremljeni treninzi=====\n")
+#         for redni_broj, trening in enumerate(treninzi, start=1):
+#             for key, value in trening.items():
+#                 if key == "naziv_tr":
+#                     print(f"[{redni_broj}] {value}")
+#                 elif key == "datum_tr":
+#                     print(f"Datum: {value.strftime('%d.%m.%Y')}\n\n -----------------------------\n")
+#         print(f"""==============================
+#     Ukupno treninga: [{len(treninzi)}]
+#         """)]
+
+# print(text_trening)
 
 # if len(treninzi) == 0:
 #     print("Trenuntno nema spremljenih treninga!")
