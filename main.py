@@ -35,7 +35,7 @@ while True:
 
     if opcija == "1":
         print("Odabrano: Dodaj trening")
-        naziv_unos = input("Unesi naziv treninga: ")
+        naziv_unos = input("Unesi naziv treninga: ").lower()
         datum = date.today()
         if len(naziv_unos) < 1:
             print("Polje ne može biti prazno!")
@@ -61,8 +61,16 @@ while True:
                 break
 
             elif opcija == "2":
-                unos = input("Pretraži naziv treninga: ")
-                #if any(naziv in unos for naziv in )
+                unos = input("Pretraži naziv treninga: ").lower()
+                count = 0
+                print("=====Pronađeni treninzi=====\n")
+                for trening in treninzi:
+                    if unos in trening["naziv_tr"]:
+                        print(f"{trening["naziv_tr"].capitalize()} {trening["datum_tr"].strftime('%d.%m.%Y')}\n\n -----------------------------\n")
+                        count += 1
+
+                if count == 0:
+                    print("Nije pronađen trening pod tim nazivom")
                 break
 
             elif opcija == "3":
